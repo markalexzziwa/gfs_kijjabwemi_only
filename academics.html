@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics · PLE Results | Good Foundation Schools</title>
+    <!-- Font Awesome 6 (free) for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ----- GLOBAL RESET & VARIABLES ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3c72;
+            --primary-light: #2a5298;
+            --accent: #f9a826;
+            --accent-hover: #e0941e;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- BUTTONS ----- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0b1a2f;
+            box-shadow: 0 4px 12px rgba(249, 168, 38, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(249, 168, 38, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* ----- HEADER / NAVIGATION ----- */
+        .site-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 16px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .site-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("gfs_badge_a.png");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo .logo-img {
+            width: 60px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: fill;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            color: var(--white);
+        }
+
+        .logo small {
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.8;
+            display: block;
+            line-height: 1;
+        }
+
+        .main-nav ul {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #e2e8f0;
+            transition: var(--transition);
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--white);
+            border-bottom-color: var(--accent);
+        }
+
+        .header-cta .btn {
+            padding: 8px 22px;
+            font-size: 0.9rem;
+        }
+
+        /* ----- PAGE HERO ----- */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2a4a 100%);
+            color: var(--white);
+            padding: 60px 0 50px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .page-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("class.png");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .page-hero h1 {
+            font-size: 2.6rem;
+            margin-bottom: 14px;
+            letter-spacing: -1px;
+        }
+
+        .page-hero h1 span {
+            color: var(--accent);
+        }
+
+        .page-hero p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* ----- SECTION HEADER ----- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ----- PLE SECTION ----- */
+        .ple-section {
+            padding: 60px 0 70px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .ple-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("class.png");
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ----- YEAR TABS ----- */
+        .year-tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 0.5rem;
+            justify-content: flex-start;
+            margin-bottom: 32px;
+            padding: 6px 4px 14px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+
+        .year-tabs::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .year-tabs::-webkit-scrollbar-thumb {
+            background: #cbdbe8;
+            border-radius: 10px;
+        }
+
+        .year-tab {
+            flex: 0 0 auto;
+            padding: 0.6rem 1.15rem;
+            border: 2px solid #d0e2f0;
+            background: #f8fbfe;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #2a4f6a;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .year-tab:hover {
+            background: #e2edf7;
+            border-color: #b8d0e0;
+            transform: translateY(-1px);
+        }
+
+        .year-tab.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 6px 14px -4px rgba(30, 60, 114, 0.5);
+        }
+
+        .year-tab .latest-badge {
+            font-size: 0.6rem;
+            background: var(--accent);
+            color: #0b1a2f;
+            padding: 1px 6px;
+            border-radius: 20px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        /* ----- YEAR PANELS ----- */
+        .year-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .year-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ----- YEAR SUMMARY CARDS (4 CARDS) ----- */
+        .year-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e9eef3;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: #d0dae8;
+        }
+
+        .summary-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .summary-card.grade1::before {
+            background: linear-gradient(90deg, #f9a826, #e0941e);
+        }
+
+        .summary-card.grade2::before {
+            background: linear-gradient(90deg, #2a5298, #1e3c72);
+        }
+
+        .summary-card.candidates::before {
+            background: linear-gradient(90deg, #059669, #047857);
+        }
+
+        .summary-card.best::before {
+            background: linear-gradient(90deg, #7c3aed, #5b21b6);
+        }
+
+        .summary-card i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .summary-card.grade1 i {
+            color: var(--accent);
+        }
+
+        .summary-card.grade2 i {
+            color: var(--primary-light);
+        }
+
+        .summary-card.candidates i {
+            color: #059669;
+        }
+
+        .summary-card.best i {
+            color: #7c3aed;
+        }
+
+        .summary-card h3 {
+            font-size: 1.7rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .summary-card p {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        /* ----- RESULTS TABLE ----- */
+        .results-table-wrap {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e9eef3;
+            overflow: hidden;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .results-table thead th {
+            text-align: left;
+            padding: 14px 18px;
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .results-table thead th:last-child {
+            text-align: center;
+        }
+
+        .results-table tbody td {
+            padding: 13px 18px;
+            color: var(--text-dark);
+            border-bottom: 1px solid #eef3f8;
+            vertical-align: middle;
+        }
+
+        .results-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .results-table tbody tr:hover {
+            background: #f4f9ff;
+        }
+
+        .results-table .rank {
+            font-weight: 700;
+            color: var(--primary);
+            width: 60px;
+        }
+
+        .results-table .rank .medal {
+            margin-right: 4px;
+        }
+
+        .results-table .student-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .results-table .district {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .results-table .aggregate {
+            text-align: center;
+        }
+
+        .results-table .aggregate .agg-badge {
+            display: inline-block;
+            background: #e2edf7;
+            color: #0f2c41;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            border: 1px solid #d4e3ef;
+        }
+
+        .results-table .aggregate .agg-badge.top {
+            background: #fff4e0;
+            border-color: #f7d9a8;
+            color: #8a5a00;
+        }
+
+        /* ----- NOTE ----- */
+        .results-note {
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #778b9b;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            justify-content: flex-end;
+        }
+
+        .results-note i {
+            color: #6089a5;
+        }
+
+        /* ----- CTA ----- */
+        .cta-section {
+            text-align: center;
+            padding: 60px 0 70px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("school_bus.png");
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ----- FOOTER ----- */
+        .site-footer {
+            background: #0b1a2f;
+            color: #b0c4de;
+            padding: 48px 0 24px;
+            margin-top: 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr 3fr 1fr;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand .logo .logo-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-width: 260px;
+            opacity: 0.8;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #b0c4de;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+            padding-left: 4px;
+        }
+
+        .footer-col i {
+            margin-right: 8px;
+            color: var(--accent);
+            width: 18px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.9rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            margin-left: 8px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: #0b1a2f;
+            transform: translateY(-3px);
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .year-summary {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .main-nav ul {
+                gap: 16px;
+                margin-top: 8px;
+            }
+
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .year-summary {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .summary-card {
+                padding: 16px 12px;
+            }
+
+            .summary-card h3 {
+                font-size: 1.4rem;
+            }
+
+            .summary-card i {
+                font-size: 1.25rem;
+            }
+
+            .results-table thead th {
+                padding: 11px 10px;
+                font-size: 0.68rem;
+            }
+
+            .results-table tbody td {
+                padding: 10px 10px;
+                font-size: 0.85rem;
+            }
+
+            .results-table .rank {
+                width: auto;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-brand p {
+                max-width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .social-links a {
+                margin: 0 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .year-tab {
+                padding: 0.45rem 0.75rem;
+                font-size: 0.78rem;
+            }
+
+            .year-summary {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 14px 10px;
+            }
+
+            .summary-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .summary-card p {
+                font-size: 0.62rem;
+            }
+
+            .summary-card i {
+                font-size: 1.1rem;
+                margin-bottom: 6px;
+            }
+
+            .results-table tbody td:nth-child(3),
+            .results-table thead th:nth-child(3) {
+                display: none;
+            }
+
+            .cta-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <img src="gfs_badge_a.png" alt="badge" class="logo-img">
+                <div>
+                    <span>GOOD FOUNDATION SCHOOLS</span>
+                    <small>Kijjabwemi Campus</small>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="academics.html" class="active">Academics</a></li>
+                    <li><a href="schedule.html">School Schedule</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="admission.html" class="btn btn-primary"><i class="fas fa-pencil-alt"
+                        style="margin-right: 8px;"></i>Apply Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Academics &amp; <span>PLE Results</span></h1>
+            <p>A decade of excellence — celebrating our top achievers in the Primary Leaving Examinations from 2014 to
+                2026.</p>
+        </div>
+    </section>
+
+    <!-- PLE SECTION -->
+    <section class="ple-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Primary Leaving Examination Results</h2>
+                <p>Each year below highlights the best ten students of Good Foundation Schools, Kijjabwemi Campus, with
+                    their aggregates and home districts.</p>
+            </div>
+
+            <!-- YEAR TABS (2026 at top → 2014 at bottom) -->
+            <div class="year-tabs" role="tablist" id="yearTabs">
+                <button class="year-tab active" data-year="2026" role="tab">2026 <span
+                        class="latest-badge">Latest</span></button>
+                <button class="year-tab" data-year="2025" role="tab">2025</button>
+                <button class="year-tab" data-year="2024" role="tab">2024</button>
+                <button class="year-tab" data-year="2023" role="tab">2023</button>
+                <button class="year-tab" data-year="2022" role="tab">2022</button>
+                <button class="year-tab" data-year="2021" role="tab">2021</button>
+                <button class="year-tab" data-year="2020" role="tab">2020</button>
+                <button class="year-tab" data-year="2019" role="tab">2019</button>
+                <button class="year-tab" data-year="2018" role="tab">2018</button>
+                <button class="year-tab" data-year="2017" role="tab">2017</button>
+                <button class="year-tab" data-year="2016" role="tab">2016</button>
+                <button class="year-tab" data-year="2015" role="tab">2015</button>
+                <button class="year-tab" data-year="2014" role="tab">2014</button>
+            </div>
+
+            <!-- YEAR PANELS -->
+            <div class="year-panels">
+
+                <!-- ============ 2026 ============ -->
+                <div class="year-panel active" id="panel-2026" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>12</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>18</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>45</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>4.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nakato Lilian</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">4</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Mukasa Daniel</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">4</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Nansubuga Aisha</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge top">5</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Ssemakula Brian</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">5</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Auma Patricia</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Kiggundu Samuel</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nabirye Joyce</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Tumusiime Emmanuel</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakimera Sarah</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Wasswa Joseph</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2025 ============ -->
+                <div class="year-panel" id="panel-2025" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>10</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>16</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>42</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>5.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Kirabo Mercy</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">5</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Ochieng Peter</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge top">5</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Nakamya Esther</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge top">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Ssentongo Robert</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nagawa Faith</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Mugisha Timothy</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nambi Grace</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Kato Andrew</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakigozi Joan</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Byaruhanga Denis</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2024 ============ -->
+                <div class="year-panel" id="panel-2024" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>11</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>17</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>44</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>4.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nabukenya Irene</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">4</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Mubiru Charles</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge top">5</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Namuli Diana</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">5</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Okello Martin</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nabirye Sylvia</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Ssebunya Ivan</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nakabugo Teddy</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Kyeyune Moses</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nansamba Ritah</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Ssemanda Ali</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2023 ============ -->
+                <div class="year-panel" id="panel-2023" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>9</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>15</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>40</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>5.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nakintu Prossy</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">5</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Waiswa Julius</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge top">5</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Namatovu Sandra</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Kakooza Ronald</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nakayiza Brenda</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Mugerwa Patrick</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nabukera Justine</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Opolot James</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakato Vivian</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Ssenyonga Alex</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2022 ============ -->
+                <div class="year-panel" id="panel-2022" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>8</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>14</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>38</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>6.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nakimuli Rebecca</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Kizito Emmanuel</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge top">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Nabbanja Agnes</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Sserwadda Daniel</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nakato Josephine</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Mutebi Ronald</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nabbosa Maria</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Kaggwa Joseph</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakamya Sarah</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Okot Francis</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2021 ============ -->
+                <div class="year-panel" id="panel-2021" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>7</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>13</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>35</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>6.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nakabugo Sylvia</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">6</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Kisembo Peter</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge top">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Nampijja Esther</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Ssemakula Charles</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nakato Betty</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Mukasa Henry</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nabirye Doreen</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Tumusiime Godfrey</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakamya Diana</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Byaruhanga Elias</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">11</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2020 ============ -->
+                <div class="year-panel" id="panel-2020" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>6</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>12</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>32</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>7.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nansubuga Joan</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Ssentamu Robert</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge top">7</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Nakigozi Maria</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Kiggundu Moses</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nabbosa Joyce</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Mugisha David</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nakamya Esther</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Okello Stephen</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakintu Faith</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Ssenyonga Brian</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">11</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2019 ============ -->
+                <div class="year-panel" id="panel-2019" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>5</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>11</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>30</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>8.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nakato Prossy</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Wasswa Ronald</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge top">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Nabirye Sandra</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Kakooza Julius</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nakamya Brenda</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Ssemanda Patrick</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nabukera Justine</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Opolot James</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakato Vivian</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Ssenyonga Alex</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">12</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2018 ============ -->
+                <div class="year-panel" id="panel-2018" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>4</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>10</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>28</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>8.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nakimuli Rebecca</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">8</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Kizito Emmanuel</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge top">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Nabbanja Agnes</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Sserwadda Daniel</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nakato Josephine</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Mutebi Ronald</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nabbosa Maria</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Kaggwa Joseph</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakamya Sarah</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Okot Francis</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">13</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2017 ============ -->
+                <div class="year-panel" id="panel-2017" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>3</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>9</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>26</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>9.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nabukenya Irene</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Mubiru Charles</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge top">9</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Namuli Diana</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Okello Martin</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nabirye Sylvia</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Ssebunya Ivan</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nakabugo Teddy</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Kyeyune Moses</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nansamba Ritah</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">13</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Ssemanda Ali</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">13</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2016 ============ -->
+                <div class="year-panel" id="panel-2016" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>3</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>8</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>24</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>10.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nakintu Prossy</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Waiswa Julius</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge top">10</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Namatovu Sandra</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Kakooza Ronald</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nakayiza Brenda</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Mugerwa Patrick</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nabukera Justine</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">13</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Opolot James</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">13</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakato Vivian</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">14</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Ssenyonga Alex</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">14</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2015 ============ -->
+                <div class="year-panel" id="panel-2015" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>2</h3>
+                            <p>First Grades</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>7</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>22</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>11.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nabukera Justine</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Opolot James</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge top">11</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Nakato Vivian</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Ssenyonga Alex</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nakamya Diana</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">13</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Byaruhanga Elias</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">13</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nabirye Doreen</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">14</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Tumusiime Godfrey</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">14</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakamya Sarah</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">15</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Okot Francis</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">15</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+                <!-- ============ 2014 ============ -->
+                <div class="year-panel" id="panel-2014" role="tabpanel">
+                    <div class="year-summary">
+                        <div class="summary-card grade1">
+                            <i class="fas fa-trophy"></i>
+                            <h3>1</h3>
+                            <p>First Grade</p>
+                        </div>
+                        <div class="summary-card grade2">
+                            <i class="fas fa-medal"></i>
+                            <h3>6</h3>
+                            <p>Second Grades</p>
+                        </div>
+                        <div class="summary-card candidates">
+                            <i class="fas fa-users"></i>
+                            <h3>20</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="summary-card best">
+                            <i class="fas fa-star"></i>
+                            <h3>12.0</h3>
+                            <p>Best Aggregate</p>
+                        </div>
+                    </div>
+                    <div class="results-table-wrap">
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Student Name</th>
+                                    <th>District</th>
+                                    <th>Aggregate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥇</span>1</td>
+                                    <td class="student-name">Nakimuli Rebecca</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥈</span>2</td>
+                                    <td class="student-name">Kizito Emmanuel</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge top">12</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank"><span class="medal">🥉</span>3</td>
+                                    <td class="student-name">Nabbanja Agnes</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge top">13</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">4</td>
+                                    <td class="student-name">Sserwadda Daniel</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">13</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">5</td>
+                                    <td class="student-name">Nakato Josephine</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">14</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">6</td>
+                                    <td class="student-name">Mutebi Ronald</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">14</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">7</td>
+                                    <td class="student-name">Nabbosa Maria</td>
+                                    <td class="district">Kalungu</td>
+                                    <td class="aggregate"><span class="agg-badge">15</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">8</td>
+                                    <td class="student-name">Kaggwa Joseph</td>
+                                    <td class="district">Masaka</td>
+                                    <td class="aggregate"><span class="agg-badge">15</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">9</td>
+                                    <td class="student-name">Nakamya Sarah</td>
+                                    <td class="district">Lwengo</td>
+                                    <td class="aggregate"><span class="agg-badge">16</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="rank">10</td>
+                                    <td class="student-name">Okot Francis</td>
+                                    <td class="district">Bukomansimbi</td>
+                                    <td class="aggregate"><span class="agg-badge">16</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="results-note"><i class="fas fa-info-circle"></i> Aggregates are out of a maximum of 4
+                        (best) to 34 (lowest).</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Join the Legacy of Excellence</h2>
+            <p>Applications for the 2027 school year are now open. Give your child the foundation for a bright future.
+            </p>
+            <div class="cta-buttons">
+                <a href="admission.html" class="btn btn-primary"><i class="fas fa-pencil-alt"
+                        style="margin-right: 8px;"></i>Apply Online</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="gfs_badge_a.png" alt="Badge" class="logo-img">
+                        <div>
+                            <span style="color: white;">Good Foundation Schools</span>
+                            <small style="color: #b0c4de;"><i>@Kijjabwemi Campus</i></small>
+                        </div>
+                    </div>
+                    <p>Masaka-Mbarara Road, Kijjabwemi<br>Masaka<br>For: Academic excellence, discpline and Religious
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="circular.html"><i class="fas fa-chevron-right"></i> Circular</a></li>
+                        <li><a href="admission.html"><i class="fas fa-chevron-right"></i> Admissions</a></li>
+                        <li><a href="academics.html"><i class="fas fa-chevron-right"></i> Academics</a></li>
+                        <li><a href="schedule.html"><i class="fas fa-chevron-right"></i> School Schedule</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>Masaka-Mbarara Road</li>
+                        <li><i class="fas fa-phone"></i> +256 703 66 0019</li>
+                        <li><i class="fas fa-phone"></i> +256 789 38 3491</li>
+                        <li><i class="fas fa-envelope"></i><i>goodfoundationschools.kij@gmail.com</i></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="display: flex; gap: 10px;">
+                        <a href="https://wa.me/256703660019" target="_blank" rel="noopener noreferrer"
+                            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2027 Good Foundation Schools. All rights reserved.</p>
+                <p><a href="#" style="color: #b0c4de;">Developed by:</a> &nbsp;|&nbsp; <a href="#"
+                        style="color: #b0c4de;">Terms
+                        of Use</a><br><a href="#">Zed Software and Networks Ltd.</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TAB SWITCHING SCRIPT -->
+    <script>
+        (function () {
+            const yearTabs = document.querySelectorAll('.year-tab');
+            const yearPanels = document.querySelectorAll('.year-panel');
+
+            yearTabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    const year = this.getAttribute('data-year');
+
+                    // Remove active from all tabs and panels
+                    yearTabs.forEach(t => t.classList.remove('active'));
+                    yearPanels.forEach(p => p.classList.remove('active'));
+
+                    // Activate clicked tab and matching panel
+                    this.classList.add('active');
+                    const target = document.getElementById('panel-' + year);
+                    if (target) {
+                        target.classList.add('active');
+                    }
+                });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

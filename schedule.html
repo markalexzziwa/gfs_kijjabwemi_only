@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Schedule 2027 | Good Foundation Schools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- GLOBAL RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #1e3c72;
+      --primary-light: #2a5298;
+      --accent: #f9a826;
+      --accent-hover: #e0941e;
+      --light-bg: #f8fafc;
+      --text-dark: #1e293b;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.25s ease;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- BUTTONS ----- */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1a2f;
+      box-shadow: 0 4px 12px rgba(249, 168, 38, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(249, 168, 38, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* ----- HEADER / NAVIGATION (same as index.html) ----- */
+    .site-header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 16px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("gfs_badge_a.png");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo .logo-img {
+      width: 60px;
+      height: 70px;
+      border-radius: 10px;
+      object-fit: fill;
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .logo span {
+      color: var(--white);
+    }
+
+    .logo small {
+      font-size: 0.85rem;
+      font-weight: 400;
+      opacity: 0.8;
+      display: block;
+      line-height: 1;
+    }
+
+    .main-nav ul {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .main-nav a {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #e2e8f0;
+      transition: var(--transition);
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: var(--white);
+      border-bottom-color: var(--accent);
+    }
+
+    .header-cta .btn {
+      padding: 8px 22px;
+      font-size: 0.9rem;
+    }
+
+    /* ----- PAGE BANNER ----- */
+    .page-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #0f2a4a 100%);
+      color: var(--white);
+      padding: 60px 0 90px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .page-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("school_gate.png");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .page-banner .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .page-banner h1 {
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .page-banner h1 span {
+      color: var(--accent);
+    }
+
+    .page-banner p {
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    /* ----- TAB BAR (floating pill) ----- */
+    .tab-wrap {
+      max-width: 1200px;
+      margin: -40px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 10px;
+      background: var(--white);
+      padding: 8px;
+      border-radius: 100px;
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      flex: 1;
+      min-width: 140px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 14px 20px;
+      border-radius: 100px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .tab .t-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #eef2f7;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .tab:hover {
+      color: var(--primary);
+      background: #f5f8fc;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: var(--white);
+      box-shadow: 0 8px 22px -6px rgba(30, 60, 114, 0.5);
+    }
+
+    .tab.active .t-num {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+    }
+
+    /* ----- SCHEDULE SECTION ----- */
+    .schedule-section {
+      padding: 40px 0 20px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .schedule-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("class.png");
+      background-size: cover;
+      background-position: bottom;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ----- PANELS ----- */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: rise 0.3s ease;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- TERM CARD ----- */
+    .term-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .term-accent {
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .panel:nth-child(2) .term-accent {
+      background: linear-gradient(90deg, #10b981, var(--primary), var(--primary-light));
+    }
+
+    .panel:nth-child(3) .term-accent {
+      background: linear-gradient(90deg, var(--accent), #dc2626, var(--primary));
+    }
+
+    /* Term header */
+    .term-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px 30px;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .term-title {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .term-title .badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      box-shadow: 0 6px 16px -4px rgba(30, 60, 114, 0.45);
+      flex-shrink: 0;
+    }
+
+    .panel:nth-child(2) .term-title .badge {
+      background: linear-gradient(135deg, #10b981, var(--primary));
+      box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.45);
+    }
+
+    .panel:nth-child(3) .term-title .badge {
+      background: linear-gradient(135deg, var(--accent), #dc2626);
+      box-shadow: 0 6px 16px -4px rgba(217, 119, 6, 0.45);
+    }
+
+    .term-title h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+
+    .term-title .sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .term-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 100px;
+      background: #f3f6fa;
+      color: var(--text-muted);
+      border: 1px solid #e2e8f0;
+    }
+
+    .stat-pill i {
+      font-size: 0.72rem;
+      color: var(--primary-light);
+    }
+
+    .stat-pill strong {
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+
+    /* Dates strip */
+    .dates-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .dates-strip .d-cell {
+      padding: 18px 30px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dates-strip .d-cell + .d-cell {
+      border-left: 1px solid #e2e8f0;
+    }
+
+    .dates-strip .d-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      color: var(--primary-light);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .dates-strip .d-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .dates-strip .d-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* ----- EVENT LIST ----- */
+    .events {
+      padding: 10px 30px 30px;
+    }
+
+    .events-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0 14px;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .events-head .eh-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .events-head .eh-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eef4ff;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    .event {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid transparent;
+      transition: background 0.18s ease, transform 0.18s ease;
+      margin-top: 6px;
+    }
+
+    .event:hover {
+      background: #f8fafc;
+      transform: translateX(3px);
+    }
+
+    .event.e-exam { border-left-color: var(--primary-light); }
+    .event.e-holiday { border-left-color: #dc2626; }
+    .event.e-visit { border-left-color: var(--accent); }
+    .event.e-special { border-left-color: #7c3aed; }
+
+    .event .e-date {
+      flex-shrink: 0;
+      width: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .event .e-date .day {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .event.e-exam .e-date .day { color: var(--primary-light); }
+    .event.e-holiday .e-date .day { color: #dc2626; }
+    .event.e-visit .e-date .day { color: var(--accent); }
+    .event.e-special .e-date .day { color: #7c3aed; }
+
+    .event .e-date .mon {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .event .e-div {
+      width: 1px;
+      height: 36px;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .event .e-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .event .e-info .title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.35;
+    }
+
+    .event .e-info .meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .event .e-tag {
+      flex-shrink: 0;
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 7px;
+    }
+
+    .event.e-exam .e-tag { background: #eef4ff; color: var(--primary-light); }
+    .event.e-holiday .e-tag { background: #fef2f2; color: #dc2626; }
+    .event.e-visit .e-tag { background: #fff8ed; color: var(--accent); }
+    .event.e-special .e-tag { background: #f7f2ff; color: #7c3aed; }
+
+    /* ----- LEGEND ----- */
+    .legend {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend .lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      padding: 8px 15px;
+      border-radius: 100px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legend .lg .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+    }
+
+    /* ----- FOOTNOTE ----- */
+    .footnote {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #8494a8;
+      line-height: 1.7;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-bottom: 20px;
+    }
+
+    .footnote strong {
+      color: var(--text-muted);
+    }
+
+    /* ----- CTA SECTION (same style as homepage) ----- */
+    .cta-section {
+      text-align: center;
+      padding: 60px 0 30px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("school_bus.png");
+      background-size: cover;
+      background-position: bottom;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 30px;
+      font-size: 1.1rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ----- FOOTER (same as index.html) ----- */
+    .site-footer {
+      background: #0b1a2f;
+      color: #b0c4de;
+      padding: 48px 0 24px;
+      margin-top: 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr 3fr 1fr;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .logo {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand .logo .logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      max-width: 260px;
+      opacity: 0.8;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col a {
+      color: #b0c4de;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+      padding-left: 4px;
+    }
+
+    .footer-col i {
+      margin-right: 8px;
+      color: var(--accent);
+      width: 18px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      margin-left: 8px;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      color: #0b1a2f;
+      transform: translateY(-3px);
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .main-nav ul {
+        gap: 16px;
+        margin-top: 8px;
+      }
+
+      .page-banner {
+        padding: 44px 0 70px;
+      }
+
+      .tab-wrap {
+        margin-top: -30px;
+      }
+
+      .tab {
+        min-width: 110px;
+        padding: 12px 14px;
+        font-size: 0.85rem;
+      }
+
+      .term-head {
+        padding: 20px;
+      }
+
+      .term-title .badge {
+        width: 46px;
+        height: 46px;
+        font-size: 1.25rem;
+      }
+
+      .term-title h2 {
+        font-size: 1.15rem;
+      }
+
+      .dates-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .dates-strip .d-cell + .d-cell {
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .dates-strip .d-cell {
+        padding: 14px 20px;
+      }
+
+      .events {
+        padding: 6px 20px 24px;
+      }
+
+      .event {
+        gap: 12px;
+        padding: 14px 12px;
+      }
+
+      .event .e-date {
+        width: 62px;
+      }
+
+      .event .e-date .day {
+        font-size: 0.92rem;
+      }
+
+      .event .e-div {
+        display: none;
+      }
+
+      .event .e-tag {
+        display: none;
+      }
+
+      .event .e-info .title {
+        font-size: 0.88rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .footer-brand p {
+        max-width: 100%;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .social-links a {
+        margin: 0 4px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .tab {
+        min-width: 92px;
+        font-size: 0.78rem;
+      }
+
+      .tab .t-num {
+        display: none;
+      }
+
+      .cta-buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="gfs_badge_a.png" alt="badge" class="logo-img">
+        <div>
+          <span>GOOD FOUNDATION SCHOOLS</span>
+          <small>Kijjabwemi Campus</small>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="schedule.html" class="active">School Schedule</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a href="admission.html" class="btn btn-primary"><i class="fas fa-pencil-alt"
+            style="margin-right: 8px;"></i>Apply Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ PAGE BANNER ============ -->
+  <section class="page-banner">
+    <div class="container">
+      <div class="chip"><i class="fas fa-calendar-days"></i> Academic Year 2027</div>
+      <h1>Term Schedule <span>&amp; School Events</span></h1>
+      <p>All exams, public holidays, visitation days, and special events for the 2027 academic year — across all three terms.</p>
+    </div>
+  </section>
+
+  <!-- ============ TAB BAR ============ -->
+  <div class="tab-wrap">
+    <nav class="tab-bar" role="tablist">
+      <button class="tab active" role="tab" onclick="switchTerm(event, 't1')">
+        <span class="t-num">1</span> Term One
+      </button>
+      <button class="tab" role="tab" onclick="switchTerm(event, 't2')">
+        <span class="t-num">2</span> Term Two
+      </button>
+      <button class="tab" role="tab" onclick="switchTerm(event, 't3')">
+        <span class="t-num">3</span> Term Three
+      </button>
+    </nav>
+  </div>
+
+  <!-- ============ SCHEDULE SECTION ============ -->
+  <section class="schedule-section">
+    <div class="container">
+
+      <!-- ============ TERM ONE ============ -->
+      <div class="panel active" id="t1" role="tabpanel">
+        <div class="term-card">
+          <div class="term-accent"></div>
+
+          <div class="term-head">
+            <div class="term-title">
+              <span class="badge">1</span>
+              <div>
+                <h2>Term One</h2>
+                <span class="sub">First term of the academic year</span>
+              </div>
+            </div>
+            <div class="term-stats">
+              <span class="stat-pill"><i class="fas fa-hourglass-half"></i> <strong>89</strong> school days</span>
+              <span class="stat-pill"><i class="fas fa-list-check"></i> <strong>10</strong> events</span>
+            </div>
+          </div>
+
+          <div class="dates-strip">
+            <div class="d-cell">
+              <div class="d-icon"><i class="fas fa-door-open"></i></div>
+              <div>
+                <div class="d-label">Opens</div>
+                <div class="d-value">Monday, 1 February 2027</div>
+              </div>
+            </div>
+            <div class="d-cell">
+              <div class="d-icon"><i class="fas fa-door-closed"></i></div>
+              <div>
+                <div class="d-label">Closes</div>
+                <div class="d-value">Friday, 30 April 2027</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="events">
+            <div class="events-head">
+              <span class="eh-title">Chronological Schedule</span>
+              <span class="eh-count">10 events</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">8–12</span><span class="mon">Feb</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Beginning of Term Exams</div>
+                <div class="meta">Monday – Friday</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-holiday">
+              <div class="e-date"><span class="day">16</span><span class="mon">Feb</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Archbishop Janani Luwum Day</div>
+                <div class="meta">Tuesday · Public holiday</div>
+              </div>
+              <span class="e-tag">Holiday</span>
+            </div>
+
+            <div class="event e-holiday">
+              <div class="e-date"><span class="day">8</span><span class="mon">Mar</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">International Women's Day</div>
+                <div class="meta">Monday · Public holiday</div>
+              </div>
+              <span class="e-tag">Holiday</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">8–12</span><span class="mon">Mar</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Mid-Term Exams</div>
+                <div class="meta">Monday – Friday</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-holiday">
+              <div class="e-date"><span class="day">10</span><span class="mon">Mar</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Eid al-Fitr <span style="font-weight:500; font-size:0.74rem; color:var(--text-muted);">(tentative)</span></div>
+                <div class="meta">Wednesday · Subject to moon sighting</div>
+              </div>
+              <span class="e-tag">Holiday</span>
+            </div>
+
+            <div class="event e-visit">
+              <div class="e-date"><span class="day">20</span><span class="mon">Mar</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Term One Visitation Day</div>
+                <div class="meta">Saturday · After Beginning &amp; Mid-Term exams</div>
+              </div>
+              <span class="e-tag">Visitation</span>
+            </div>
+
+            <div class="event e-holiday">
+              <div class="e-date"><span class="day">26</span><span class="mon">Mar</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Good Friday</div>
+                <div class="meta">Friday · Public holiday</div>
+              </div>
+              <span class="e-tag">Holiday</span>
+            </div>
+
+            <div class="event e-holiday">
+              <div class="e-date"><span class="day">29</span><span class="mon">Mar</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Easter Monday</div>
+                <div class="meta">Monday · Public holiday</div>
+              </div>
+              <span class="e-tag">Holiday</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">19–23</span><span class="mon">Apr</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">End of Term Exams</div>
+                <div class="meta">Monday – Friday</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-special">
+              <div class="e-date"><span class="day">30</span><span class="mon">Apr</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Term One Closing Day</div>
+                <div class="meta">Friday · Report cards issued</div>
+              </div>
+              <span class="e-tag">Special</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ TERM TWO ============ -->
+      <div class="panel" id="t2" role="tabpanel">
+        <div class="term-card">
+          <div class="term-accent"></div>
+
+          <div class="term-head">
+            <div class="term-title">
+              <span class="badge">2</span>
+              <div>
+                <h2>Term Two</h2>
+                <span class="sub">Second term of the academic year</span>
+              </div>
+            </div>
+            <div class="term-stats">
+              <span class="stat-pill"><i class="fas fa-hourglass-half"></i> <strong>86</strong> school days</span>
+              <span class="stat-pill"><i class="fas fa-list-check"></i> <strong>9</strong> events</span>
+            </div>
+          </div>
+
+          <div class="dates-strip">
+            <div class="d-cell">
+              <div class="d-icon"><i class="fas fa-door-open"></i></div>
+              <div>
+                <div class="d-label">Opens</div>
+                <div class="d-value">Monday, 24 May 2027</div>
+              </div>
+            </div>
+            <div class="d-cell">
+              <div class="d-icon"><i class="fas fa-door-closed"></i></div>
+              <div>
+                <div class="d-label">Closes</div>
+                <div class="d-value">Friday, 20 August 2027</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="events">
+            <div class="events-head">
+              <span class="eh-title">Chronological Schedule</span>
+              <span class="eh-count">9 events</span>
+            </div>
+
+            <div class="event e-holiday">
+              <div class="e-date"><span class="day">3</span><span class="mon">Jun</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Martyrs' Day</div>
+                <div class="meta">Thursday · Public holiday</div>
+              </div>
+              <span class="e-tag">Holiday</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">7–11</span><span class="mon">Jun</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Beginning of Term Exams</div>
+                <div class="meta">Monday – Friday</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-holiday">
+              <div class="e-date"><span class="day">9</span><span class="mon">Jun</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Heroes' Day <span style="font-weight:500; font-size:0.74rem; color:var(--text-muted);">(tentative)</span></div>
+                <div class="meta">Wednesday · Public holiday</div>
+              </div>
+              <span class="e-tag">Holiday</span>
+            </div>
+
+            <div class="event e-holiday">
+              <div class="e-date"><span class="day">1</span><span class="mon">Jul</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">NRM Liberation Day <span style="font-weight:500; font-size:0.74rem; color:var(--text-muted);">(observed)</span></div>
+                <div class="meta">Thursday · Public holiday</div>
+              </div>
+              <span class="e-tag">Holiday</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">12–16</span><span class="mon">Jul</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Mid-Term Exams</div>
+                <div class="meta">Monday – Friday</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-visit">
+              <div class="e-date"><span class="day">24</span><span class="mon">Jul</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Term Two Visitation Day</div>
+                <div class="meta">Saturday · After Beginning &amp; Mid-Term exams</div>
+              </div>
+              <span class="e-tag">Visitation</span>
+            </div>
+
+            <div class="event e-special">
+              <div class="e-date"><span class="day">5–8</span><span class="mon">Aug</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Cultural Week &amp; Sports Gala</div>
+                <div class="meta">Thursday – Sunday · Inter-house competitions</div>
+              </div>
+              <span class="e-tag">Special</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">16–20</span><span class="mon">Aug</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">End of Term Exams</div>
+                <div class="meta">Monday – Friday</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-special">
+              <div class="e-date"><span class="day">20</span><span class="mon">Aug</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Term Two Closing Day</div>
+                <div class="meta">Friday · Report cards issued</div>
+              </div>
+              <span class="e-tag">Special</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ TERM THREE ============ -->
+      <div class="panel" id="t3" role="tabpanel">
+        <div class="term-card">
+          <div class="term-accent"></div>
+
+          <div class="term-head">
+            <div class="term-title">
+              <span class="badge">3</span>
+              <div>
+                <h2>Term Three</h2>
+                <span class="sub">Final term of the academic year</span>
+              </div>
+            </div>
+            <div class="term-stats">
+              <span class="stat-pill"><i class="fas fa-hourglass-half"></i> <strong>80</strong> school days</span>
+              <span class="stat-pill"><i class="fas fa-list-check"></i> <strong>9</strong> events</span>
+            </div>
+          </div>
+
+          <div class="dates-strip">
+            <div class="d-cell">
+              <div class="d-icon"><i class="fas fa-door-open"></i></div>
+              <div>
+                <div class="d-label">Opens</div>
+                <div class="d-value">Monday, 13 September 2027</div>
+              </div>
+            </div>
+            <div class="d-cell">
+              <div class="d-icon"><i class="fas fa-door-closed"></i></div>
+              <div>
+                <div class="d-label">Closes</div>
+                <div class="d-value">Friday, 3 December 2027</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="events">
+            <div class="events-head">
+              <span class="eh-title">Chronological Schedule</span>
+              <span class="eh-count">9 events</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">20–24</span><span class="mon">Sep</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Beginning of Term Exams</div>
+                <div class="meta">Monday – Friday</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-holiday">
+              <div class="e-date"><span class="day">9</span><span class="mon">Oct</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Independence Day</div>
+                <div class="meta">Saturday · Public holiday</div>
+              </div>
+              <span class="e-tag">Holiday</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">18–22</span><span class="mon">Oct</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Mid-Term Exams</div>
+                <div class="meta">Monday – Friday</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-visit">
+              <div class="e-date"><span class="day">30</span><span class="mon">Oct</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Term Three Visitation Day</div>
+                <div class="meta">Saturday · Parents' consultation</div>
+              </div>
+              <span class="e-tag">Visitation</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">8–12</span><span class="mon">Nov</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">PLE Mock Examinations</div>
+                <div class="meta">Monday – Friday · P7 candidates only</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">15–19</span><span class="mon">Nov</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">End of Term Exams</div>
+                <div class="meta">Monday – Friday · All classes</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-exam">
+              <div class="e-date"><span class="day">22–26</span><span class="mon">Nov</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">National PLE Examinations</div>
+                <div class="meta">Monday – Friday · P7 candidates</div>
+              </div>
+              <span class="e-tag">Exams</span>
+            </div>
+
+            <div class="event e-special">
+              <div class="e-date"><span class="day">2</span><span class="mon">Dec</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">Prize Giving &amp; Graduation Ceremony</div>
+                <div class="meta">Thursday · Parents &amp; guardians invited</div>
+              </div>
+              <span class="e-tag">Special</span>
+            </div>
+
+            <div class="event e-special">
+              <div class="e-date"><span class="day">3</span><span class="mon">Dec</span></div>
+              <div class="e-div"></div>
+              <div class="e-info">
+                <div class="title">End of Year Closing Day</div>
+                <div class="meta">Friday · Report cards issued</div>
+              </div>
+              <span class="e-tag">Special</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ LEGEND ============ -->
+      <div class="legend">
+        <span class="lg"><span class="dot" style="background:var(--primary-light)"></span> Exams</span>
+        <span class="lg"><span class="dot" style="background:#dc2626"></span> Public Holiday</span>
+        <span class="lg"><span class="dot" style="background:var(--accent)"></span> Visitation</span>
+        <span class="lg"><span class="dot" style="background:#7c3aed"></span> Special Event</span>
+      </div>
+
+      <p class="footnote">
+        <strong>Note:</strong> Dates for public holidays (especially Eid and Heroes' Day) may shift based on official
+        government announcements. All visitation dates are subject to change — always confirm with the school office
+        closer to the date.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ============ CTA SECTION ============ -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Planning for 2027?</h2>
+      <p>Applications for the 2027 school year are now open. Join a community that values every child.</p>
+      <div class="cta-buttons">
+        <a href="admission.html" class="btn btn-primary"><i class="fas fa-pencil-alt"
+            style="margin-right: 8px;"></i>Apply Online</a>
+        <a href="circular.html" class="btn btn-outline-dark"><i class="fas fa-file-alt"
+            style="margin-right: 8px;"></i>View Circular</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="gfs_badge_a.png" alt="Badge" class="logo-img">
+            <div>
+              <span style="color: white;">Good Foundation Schools</span>
+              <small style="color: #b0c4de;"><i>@Kijjabwemi Campus</i></small>
+            </div>
+          </div>
+          <p>Masaka-Mbarara Road, Kijjabwemi<br>Masaka<br>For: Academic excellence, discpline and Religious</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="circular.html"><i class="fas fa-chevron-right"></i> Circular</a></li>
+            <li><a href="admission.html"><i class="fas fa-chevron-right"></i> Admissions</a></li>
+            <li><a href="academics.html"><i class="fas fa-chevron-right"></i> Academics</a></li>
+            <li><a href="schedule.html"><i class="fas fa-chevron-right"></i> School Schedule</a></li>
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i>Masaka-Mbarara Road</li>
+            <li><i class="fas fa-phone"></i> +256 703 66 0019</li>
+            <li><i class="fas fa-phone"></i> +256 789 38 3491</li>
+            <li><i class="fas fa-envelope"></i><i>goodfoundationschools.kij@gmail.com</i></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-links" style="display: flex; gap: 10px;">
+            <a href="https://wa.me/256703660019" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i
+                class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2027 Good Foundation Schools. All rights reserved.</p>
+        <p><a href="#" style="color: #b0c4de;">Developed by:</a> &nbsp;|&nbsp; <a href="#" style="color: #b0c4de;">Terms
+            of Use</a><br><a href="#">Zed Software and Networks Ltd.</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPT ============ -->
+  <script>
+    function switchTerm(evt, termId) {
+      // Tabs
+      document.querySelectorAll('.tab').forEach(function (t) {
+        t.classList.remove('active');
+      });
+      evt.currentTarget.classList.add('active');
+
+      // Panels
+      document.querySelectorAll('.panel').forEach(function (p) {
+        p.classList.remove('active');
+      });
+      document.getElementById(termId).classList.add('active');
+    }
+  </script>
+
+</body>
+
+</html>

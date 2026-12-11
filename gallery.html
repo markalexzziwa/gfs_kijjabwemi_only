@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery · School Trips &amp; Events | Good Foundation Schools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3c72;
+            --primary-light: #2a5298;
+            --accent: #f9a826;
+            --accent-hover: #e0941e;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --white: #ffffff;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.18);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- BUTTONS ----- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0b1a2f;
+            box-shadow: 0 4px 12px rgba(249, 168, 38, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(249, 168, 38, 0.4);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* ----- HEADER ----- */
+        .site-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 16px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .site-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("gfs_badge_a.png");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo .logo-img {
+            width: 60px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: fill;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .logo span {
+            color: var(--white);
+        }
+
+        .logo small {
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.8;
+            display: block;
+            line-height: 1;
+        }
+
+        .main-nav ul {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #e2e8f0;
+            transition: var(--transition);
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--white);
+            border-bottom-color: var(--accent);
+        }
+
+        .header-cta .btn {
+            padding: 8px 22px;
+            font-size: 0.9rem;
+        }
+
+        /* ----- PAGE BANNER ----- */
+        .page-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2a4a 100%);
+            color: var(--white);
+            padding: 60px 0 80px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .page-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("school_gate.png");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .page-banner .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--white);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 9px 20px;
+            border-radius: 100px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .page-banner h1 {
+            font-size: clamp(2rem, 4.5vw, 2.9rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .page-banner h1 span {
+            color: var(--accent);
+        }
+
+        .page-banner p {
+            max-width: 620px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+        /* ----- EVENT SECTIONS ----- */
+        .event-section {
+            padding: 80px 0 40px;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .event-section.alt-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("class.png");
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .event-feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .event-feature.reverse .event-image {
+            order: 2;
+        }
+
+        .event-feature.reverse .event-content {
+            order: 1;
+        }
+
+        .event-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #e2e8f0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            aspect-ratio: 4 / 3;
+            transition: transform 0.6s ease;
+        }
+
+        .event-image:hover img {
+            transform: scale(1.04);
+        }
+
+        .event-image .img-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: var(--white);
+            color: var(--primary);
+            padding: 7px 14px;
+            border-radius: 100px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .event-image .img-tag i {
+            color: var(--accent);
+        }
+
+        .event-content .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .event-content h2 {
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .event-content .lead {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 22px;
+        }
+
+        .event-content .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 100px;
+            background: #eef4ff;
+            color: var(--primary);
+            border: 1px solid #dbe6fa;
+        }
+
+        .meta-pill i {
+            color: var(--accent);
+            font-size: 0.75rem;
+        }
+
+        /* Celebration strip (for the party) */
+        .event-content .celebration-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .celebration-strip .celeb {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 100px;
+            background: #fff8ed;
+            color: var(--accent);
+            border: 1px solid #fde8d9;
+        }
+
+        .celebration-strip .celeb i {
+            font-size: 0.75rem;
+        }
+
+        /* Objectives list */
+        .objectives-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .objective-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            transition: var(--transition);
+        }
+
+        .objective-item:hover {
+            border-color: #d0dae8;
+            box-shadow: var(--shadow-sm);
+            transform: translateX(3px);
+        }
+
+        .objective-item .obj-num {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            font-weight: 800;
+            font-size: 0.8rem;
+            display: grid;
+            place-items: center;
+        }
+
+        .objective-item .obj-body h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .objective-item .obj-body p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* ----- STAFF REMARK CARD (NEW) ----- */
+        .staff-remark {
+            margin-top: 26px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .staff-remark:hover {
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+            border-left-color: var(--primary);
+        }
+
+        .staff-remark .remark-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .staff-remark .staff-avatar {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 4px 10px -3px rgba(30, 60, 114, 0.45);
+            letter-spacing: 0.5px;
+        }
+
+        .staff-remark .staff-info .staff-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .staff-remark .staff-info .staff-role {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        .staff-remark .remark-quote {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.6;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .staff-remark .remark-quote::before {
+            content: "\f10d";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 0.7rem;
+            color: var(--accent);
+            opacity: 0.7;
+        }
+
+        /* ----- HIGHLIGHT QUOTE ----- */
+        .highlight-quote {
+            max-width: 1000px;
+            margin: 40px auto 0;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: var(--radius);
+            padding: 36px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-quote::before {
+            content: "\f10d";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: -10px;
+            left: 24px;
+            font-size: 6rem;
+            color: rgba(255, 255, 255, 0.06);
+            line-height: 1;
+        }
+
+        .highlight-quote blockquote {
+            font-size: 1.15rem;
+            font-style: italic;
+            line-height: 1.65;
+            font-weight: 400;
+            max-width: 780px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight-quote cite {
+            display: block;
+            margin-top: 16px;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.92rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ----- CTA SECTION ----- */
+        .cta-section {
+            text-align: center;
+            padding: 70px 0 40px;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("school_bus.png");
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto 30px;
+            font-size: 1.05rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ----- FOOTER ----- */
+        .site-footer {
+            background: #0b1a2f;
+            color: #b0c4de;
+            padding: 48px 0 24px;
+            margin-top: 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr 3fr 1fr;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand .logo .logo-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-width: 260px;
+            opacity: 0.8;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #b0c4de;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+            padding-left: 4px;
+        }
+
+        .footer-col i {
+            margin-right: 8px;
+            color: var(--accent);
+            width: 18px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.9rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            margin-left: 8px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: #0b1a2f;
+            transform: translateY(-3px);
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 992px) {
+            .event-feature {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .event-feature.reverse .event-image {
+                order: 1;
+            }
+
+            .event-feature.reverse .event-content {
+                order: 2;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .main-nav ul {
+                gap: 16px;
+                margin-top: 8px;
+            }
+
+            .page-banner {
+                padding: 44px 0 60px;
+            }
+
+            .event-section {
+                padding: 50px 0 20px;
+            }
+
+            .highlight-quote {
+                padding: 28px 24px;
+            }
+
+            .highlight-quote blockquote {
+                font-size: 1.02rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-brand p {
+                max-width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .social-links a {
+                margin: 0 4px;
+            }
+
+            .staff-remark {
+                padding: 16px;
+            }
+
+            .staff-remark .remark-head {
+                gap: 10px;
+            }
+
+            .staff-remark .staff-avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cta-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <img src="gfs_badge_a.png" alt="badge" class="logo-img">
+                <div>
+                    <span>GOOD FOUNDATION SCHOOLS</span>
+                    <small>Kijjabwemi Campus</small>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="academics.html">Academics</a></li>
+                    <li><a href="schedule.html">School Schedule</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-cta">
+                <a href="admission.html" class="btn btn-primary"><i class="fas fa-pencil-alt"
+                        style="margin-right: 8px;"></i>Apply Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ PAGE BANNER ============ -->
+    <section class="page-banner">
+        <div class="container">
+            <div class="chip"><i class="fas fa-camera"></i> Trips, Tours &amp; Celebrations</div>
+            <h1>Gallery <span>· Beyond the Classroom</span></h1>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 1: SOURCE OF THE NILE STUDY TOUR ============ -->
+    <section class="event-section alt-bg">
+        <div class="container">
+            <div class="event-feature">
+
+                <!-- Image LEFT -->
+                <div class="event-image">
+                    <img src="pupils.png" alt="Pupils at the Source of the Nile, Jinja City">
+                    <span class="img-tag"><i class="fas fa-star"></i> Study Tour</span>
+                </div>
+
+                <!-- Content RIGHT -->
+                <div class="event-content">
+                    <div class="eyebrow"><i class="fas fa-water"></i> Jinja City · Geography Field Trip</div>
+                    <h2>Source of the Nile Study Tour</h2>
+                    <p class="lead">Our P5–P7 pupils visited the historic point where the River Nile begins its journey
+                        — a full day of guided learning, observation, and discovery in Jinja City.</p>
+
+                    <div class="meta-row">
+                        <span class="meta-pill"><i class="fas fa-map-marker-alt"></i> Jinja, Uganda</span>
+                        <span class="meta-pill"><i class="fas fa-users"></i> P5 – P7</span>
+                        <span class="meta-pill"><i class="fas fa-clock"></i> 1-Day Tour</span>
+                    </div>
+
+                    <div class="objectives-list">
+                        <div class="objective-item">
+                            <div class="obj-num">1</div>
+                            <div class="obj-body">
+                                <h4>Understand the Source of the Nile</h4>
+                                <p>Explain that the world's longest river begins at Lake Victoria near Jinja, and
+                                    describe the point where it starts.</p>
+                            </div>
+                        </div>
+                        <div class="objective-item">
+                            <div class="obj-num">2</div>
+                            <div class="obj-body">
+                                <h4>Trace the River's Route</h4>
+                                <p>Identify the countries the Nile flows through — Uganda, South Sudan, Sudan, and Egypt
+                                    — to the Mediterranean Sea.</p>
+                            </div>
+                        </div>
+                        <div class="objective-item">
+                            <div class="obj-num">3</div>
+                            <div class="obj-body">
+                                <h4>Appreciate the Local Economy</h4>
+                                <p>Describe how the Nile supports fishing, farming, transport, tourism, and
+                                    hydroelectric power in Jinja.</p>
+                            </div>
+                        </div>
+                        <div class="objective-item">
+                            <div class="obj-num">4</div>
+                            <div class="obj-body">
+                                <h4>Practise Environmental Responsibility</h4>
+                                <p>Explain why protecting the Nile Basin matters, and list ways pupils can help keep the
+                                    river clean.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAFF REMARK: Head Teacher -->
+                    <div class="staff-remark">
+                        <div class="remark-head">
+                            <div class="staff-avatar">HS</div>
+                            <div class="staff-info">
+                                <div class="staff-name">Mr. Henry Ssemakula</div>
+                                <div class="staff-role">Head Teacher</div>
+                            </div>
+                        </div>
+                        <p class="remark-quote">This tour was a proud moment for our school. Seeing our pupils ask
+                            thoughtful questions at the Source of the Nile reminded me why we take learning beyond the
+                            classroom. These experiences shape confident, curious learners.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 2: NURSERY & P1–P3 TOUR TO ENTEBBE INTERNATIONAL AIRPORT ============ -->
+    <section class="event-section">
+        <div class="container">
+            <div class="event-feature reverse">
+
+                <!-- Image RIGHT -->
+                <div class="event-image" style="position: relative; overflow: hidden;">
+                    <img src="students.png" alt="Nursery and lower primary pupils at Entebbe International Airport"
+                        style="width: 100%; height: 650px; object-fit: cover; object-position: top; display: block;">
+                    <span class="img-tag"><i class="fas fa-plane"></i> Airport Tour</span>
+                </div>
+
+
+                <!-- Content LEFT -->
+                <div class="event-content">
+                    <div class="eyebrow"><i class="fas fa-plane-departure"></i> Entebbe · Discovery Tour</div>
+                    <h2>Tour of Entebbe International Airport</h2>
+                    <p class="lead">Our Nursery and P1–P4 pupils took a guided tour of Entebbe International Airport —
+                        their first up-close look at aeroplanes, terminals, and the world of air travel.</p>
+
+                    <div class="meta-row">
+                        <span class="meta-pill"><i class="fas fa-map-marker-alt"></i> Entebbe, Uganda</span>
+                        <span class="meta-pill"><i class="fas fa-users"></i> Nursery – P4</span>
+                        <span class="meta-pill"><i class="fas fa-clock"></i> 1-Day Tour</span>
+                    </div>
+
+                    <div class="objectives-list">
+                        <div class="objective-item">
+                            <div class="obj-num">1</div>
+                            <div class="obj-body">
+                                <h4>Discover How Airports Work</h4>
+                                <p>Identify the main parts of an airport — the terminal, check-in counters, departure
+                                    and arrival gates, and the runway.</p>
+                            </div>
+                        </div>
+                        <div class="objective-item">
+                            <div class="obj-num">2</div>
+                            <div class="obj-body">
+                                <h4>Learn About Aeroplanes</h4>
+                                <p>Recognise the different parts of a plane (wings, tail, cockpit, engines) and explain
+                                    in simple terms how a plane flies.</p>
+                            </div>
+                        </div>
+                        <div class="objective-item">
+                            <div class="obj-num">3</div>
+                            <div class="obj-body">
+                                <h4>Understand Travel &amp; Safety</h4>
+                                <p>Describe the basic steps of air travel — buying a ticket, checking in, going through
+                                    security, and boarding — and why rules keep us safe.</p>
+                            </div>
+                        </div>
+                        <div class="objective-item">
+                            <div class="obj-num">4</div>
+                            <div class="obj-body">
+                                <h4>Build Curiosity About the World</h4>
+                                <p>Talk about the places planes travel to, and share what they would like to see if they
+                                    could fly somewhere one day.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAFF REMARK: Bursar -->
+                    <div class="staff-remark">
+                        <div class="remark-head">
+                            <div class="staff-avatar">BN</div>
+                            <div class="staff-info">
+                                <div class="staff-name">Ms. Betty Nakamya</div>
+                                <div class="staff-role">Bursar</div>
+                            </div>
+                        </div>
+                        <p class="remark-quote">Every shilling spent on these trips is an investment in our children's
+                            future. The airport tour gave our youngest learners a world of possibilities to dream
+                            about — and that is money well spent.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 3: WINNING HOUSE PARTY AT TROPIC INN HOTEL ============ -->
+    <section class="event-section alt-bg">
+        <div class="container">
+            <div class="event-feature">
+
+                <!-- Image LEFT -->
+                <div class="event-image">
+                    <img src="win.png" alt="Winning House party at Tropic Inn Hotel">
+                    <span class="img-tag"><i class="fas fa-trophy"></i> Winning House</span>
+                </div>
+
+                <!-- Content RIGHT -->
+                <div class="event-content">
+                    <div class="eyebrow"><i class="fas fa-champagne-glasses"></i> Masaka · Celebration</div>
+                    <h2>Winning House Party at Tropic Inn Hotel</h2>
+                    <p class="lead">To celebrate the house that won the 2027 inter-house championship, our winning house
+                        was treated to a special party at Tropic Inn Hotel — a well-deserved reward for teamwork,
+                        discipline, and school spirit.</p>
+
+                    <div class="celebration-strip">
+                        <span class="celeb"><i class="fas fa-trophy"></i> 1st Place Champions</span>
+                        <span class="celeb"><i class="fas fa-cake-candles"></i> Party &amp; Refreshments</span>
+                        <span class="celeb"><i class="fas fa-music"></i> Music &amp; Games</span>
+                    </div>
+
+                    <div class="objectives-list">
+                        <div class="objective-item">
+                            <div class="obj-num">1</div>
+                            <div class="obj-body">
+                                <h4>Celebrate Teamwork &amp; Unity</h4>
+                                <p>Recognise how working together as a house builds friendships, cooperation, and a
+                                    shared sense of achievement.</p>
+                            </div>
+                        </div>
+                        <div class="objective-item">
+                            <div class="obj-num">2</div>
+                            <div class="obj-body">
+                                <h4>Reward Discipline &amp; Effort</h4>
+                                <p>Understand that consistent effort, good behaviour, and participation earn recognition
+                                    and respect.</p>
+                            </div>
+                        </div>
+                        <div class="objective-item">
+                            <div class="obj-num">3</div>
+                            <div class="obj-body">
+                                <h4>Build School Spirit</h4>
+                                <p>Strengthen pride in the school community and encourage healthy competition among
+                                    houses.</p>
+                            </div>
+                        </div>
+                        <div class="objective-item">
+                            <div class="obj-num">4</div>
+                            <div class="obj-body">
+                                <h4>Learn Social Etiquette</h4>
+                                <p>Practise good manners and respectful behaviour at social events, representing the
+                                    school well.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAFF REMARK: Games Teacher -->
+                    <div class="staff-remark">
+                        <div class="remark-head">
+                            <div class="staff-avatar">RK</div>
+                            <div class="staff-info">
+                                <div class="staff-name">Mr. Robert Kaggwa</div>
+                                <div class="staff-role">Games &amp; Sports Teacher</div>
+                            </div>
+                        </div>
+                        <p class="remark-quote">This house earned every point through sweat, teamwork, and discipline.
+                            The party at Tropic Inn was the perfect way to celebrate their victory — and to show the
+                            other houses what hard work can achieve.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HIGHLIGHT QUOTE ============ -->
+    <div class="container">
+        <div class="highlight-quote">
+            <blockquote>
+                From standing at the Source of the Nile, to watching planes at Entebbe, to celebrating our winning house
+                at Tropic Inn — these are the moments that turn lessons into lifelong memories.
+            </blockquote>
+            <cite>— Head Teacher · Good Foundation Schools</cite>
+        </div>
+    </div>
+
+    <!-- ============ CTA SECTION ============ -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Want Your Child to Join Our Next Trip?</h2>
+            <p>Join a school where learning goes beyond the classroom. Applications for 2027 are open.</p>
+            <div class="cta-buttons">
+                <a href="admission.html" class="btn btn-primary"><i class="fas fa-pencil-alt"
+                        style="margin-right: 8px;"></i>Apply Online</a>
+                <a href="about.html" class="btn btn-outline-dark"><i class="fas fa-school"
+                        style="margin-right: 8px;"></i>About the School</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="gfs_badge_a.png" alt="Badge" class="logo-img">
+                        <div>
+                            <span style="color: white;">Good Foundation Schools</span>
+                            <small style="color: #b0c4de;"><i>@Kijjabwemi Campus</i></small>
+                        </div>
+                    </div>
+                    <p>Masaka-Mbarara Road, Kijjabwemi<br>Masaka<br>For: Academic excellence, discpline and Religious
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="circular.html"><i class="fas fa-chevron-right"></i> Circular</a></li>
+                        <li><a href="admission.html"><i class="fas fa-chevron-right"></i> Admissions</a></li>
+                        <li><a href="academics.html"><i class="fas fa-chevron-right"></i> Academics</a></li>
+                        <li><a href="schedule.html"><i class="fas fa-chevron-right"></i> School Schedule</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>Masaka-Mbarara Road</li>
+                        <li><i class="fas fa-phone"></i> +256 703 66 0019</li>
+                        <li><i class="fas fa-phone"></i> +256 789 38 3491</li>
+                        <li><i class="fas fa-envelope"></i><i>goodfoundationschools.kij@gmail.com</i></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links" style="display: flex; gap: 10px;">
+                        <a href="https://wa.me/256703660019" target="_blank" rel="noopener noreferrer"
+                            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2027 Good Foundation Schools. All rights reserved.</p>
+                <p><a href="#" style="color: #b0c4de;">Developed by:</a> &nbsp;|&nbsp; <a href="#"
+                        style="color: #b0c4de;">Terms
+                        of Use</a><br><a href="#">Zed Software and Networks Ltd.</a></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admissions | Good Foundation Schools</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #1e3c72;
+      --primary-light: #2a5298;
+      --accent: #f9a826;
+      --accent-hover: #e0941e;
+      --light-bg: #f8fafc;
+      --text-dark: #1e293b;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.25s ease;
+      --navy: #0f2744;
+      --navy-soft: #1e3a5f;
+      --border: #dde5ef;
+      --text-soft: #5a6b82;
+      --blue: #2563eb;
+      --blue-tint: #eef4ff;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--light-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- BUTTONS ----- */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1a2f;
+      box-shadow: 0 4px 12px rgba(249, 168, 38, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(249, 168, 38, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* ----- SITE HEADER ----- */
+    .site-header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 16px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("gfs_badge_a.png");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo .logo-img {
+      width: 60px;
+      height: 70px;
+      border-radius: 10px;
+      object-fit: fill;
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+    }
+
+    .logo span {
+      color: var(--white);
+    }
+
+    .logo small {
+      font-size: 0.85rem;
+      font-weight: 400;
+      opacity: 0.8;
+      display: block;
+      line-height: 1;
+    }
+
+    .main-nav ul {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .main-nav a {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #e2e8f0;
+      transition: var(--transition);
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: var(--white);
+      border-bottom-color: var(--accent);
+    }
+
+    .btn {
+      padding: 8px 22px;
+      font-size: 0.9rem;
+    }
+
+    /* ----- PAGE HERO ----- */
+    .admission-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #0f2a4a 100%);
+      color: var(--white);
+      padding: 50px 0 40px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .admission-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("school_gate.png");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .admission-hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .admission-hero h1 i {
+      color: var(--accent);
+      margin-right: 12px;
+    }
+
+    .admission-hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       MAIN ADMISSION CARD (tabbed / toggle design)
+       ============================================================ */
+    .main-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 2.5rem 1rem;
+      flex: 1;
+    }
+
+    .shared-card {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.02) inset;
+      padding: 2.5rem 2rem;
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2b4a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .card-header h1 i {
+      color: #2a6f97;
+      font-size: 1.8rem;
+    }
+
+    .card-header .sub {
+      margin-top: 0.6rem;
+      color: #4a5b6b;
+      font-size: 1rem;
+      font-weight: 400;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 0.8rem;
+      display: inline-block;
+    }
+
+    /* TOGGLE ROW – Day/Boarding + Boy/Girl */
+    .toggle-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      background: #e8f0f8;
+      border: 2px solid #d0e2f0;
+      border-radius: 50px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      padding: 0.55rem 1.6rem;
+      border: none;
+      background: transparent;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2a4f6a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: inherit;
+    }
+
+    .toggle-btn i {
+      font-size: 0.8rem;
+    }
+
+    .toggle-btn:hover {
+      color: #12344f;
+    }
+
+    .toggle-btn.active {
+      background: #2a6f97;
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(42, 111, 151, 0.45);
+    }
+
+    .toggle-btn.active i {
+      color: #d8e9f5;
+    }
+
+    .gender-toggle .toggle-group {
+      background: #ada7b3;
+      border-color: #ddd0f0;
+    }
+
+    .gender-toggle .toggle-btn {
+      color: #380774;
+    }
+
+    .gender-toggle .toggle-btn.active {
+      background: #dfd4ed;
+      color: #21073d;
+      box-shadow: 0 4px 12px -2px rgba(122, 79, 160, 0.45);
+    }
+
+    .gender-toggle .toggle-btn.active i {
+      color: #21073d;
+    }
+
+    /* TAB BAR */
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.4rem;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+      padding-bottom: 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .tabs::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .tabs::-webkit-scrollbar-thumb {
+      background: #cbdbe8;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 0.55rem 0.85rem;
+      border: 2px solid #d0e2f0;
+      background: #f8fbfe;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2a4f6a;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .tab-btn i {
+      font-size: 0.7rem;
+      color: #6089a5;
+    }
+
+    .tab-btn:hover {
+      background: #e2edf7;
+      border-color: #b8d0e0;
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: #2a6f97;
+      color: #ffffff;
+      border-color: #2a6f97;
+      box-shadow: 0 6px 14px -4px rgba(42, 111, 151, 0.5);
+    }
+
+    .tab-btn.active i {
+      color: #d8e9f5;
+    }
+
+    /* TAB PANELS */
+    .tab-panels {
+      position: relative;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* FEE DETAIL CARD */
+    .fee-card {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 8px 20px rgba(10, 40, 70, 0.07), 0 0 0 1px #e9eef2;
+      border-top: 6px solid #2a6f97;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .fee-card .class-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #12344f;
+      text-align: center;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid #d0e2f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .fee-card .class-title i {
+      color: #3b7ea1;
+      font-size: 1.2rem;
+    }
+
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0.4rem;
+      border-bottom: 1px dashed #e2ebf2;
+    }
+
+    .fee-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .fee-row .label {
+      font-weight: 500;
+      color: #405b6e;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .fee-row .label i {
+      color: #6089a5;
+      font-size: 0.9rem;
+      width: 1.1rem;
+      text-align: center;
+    }
+
+    .fee-row .amount {
+      font-weight: 700;
+      color: #0f2c41;
+      background: #e2edf7;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .fee-note {
+      margin-top: 1.2rem;
+      font-size: 0.75rem;
+      text-align: center;
+      color: #778b9b;
+      border-top: 1px solid #eef3f8;
+      padding-top: 0.9rem;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+
+    .fee-note i {
+      font-size: 0.7rem;
+    }
+
+    /* ENROLMENT REQUIREMENTS CARD */
+    .enrolment-card {
+      margin-top: 2.2rem;
+      background: #f3f8fe;
+      border-radius: 2rem;
+      border: 1px solid #d1e2f0;
+      padding: 1.8rem 1.5rem 1.5rem;
+      box-shadow: 0 8px 20px rgba(10, 40, 70, 0.05);
+    }
+
+    .enrolment-card .enrolment-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #12344f;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid #d0e2f0;
+    }
+
+    .enrolment-card .enrolment-title i {
+      color: #2a6f97;
+      font-size: 1.2rem;
+    }
+
+    .table-subtitle {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1d4e6e;
+      margin: 1.8rem 0 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .table-subtitle i {
+      color: #2a6f97;
+      font-size: 0.9rem;
+    }
+
+    /* REQUIREMENTS TABLE */
+    .req-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .req-table thead th {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      background: #2a6f97;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .req-table thead th:first-child {
+      border-top-left-radius: 1rem;
+      border-bottom-left-radius: 1rem;
+    }
+
+    .req-table thead th:last-child {
+      border-top-right-radius: 1rem;
+      border-bottom-right-radius: 1rem;
+      text-align: right;
+    }
+
+    .req-table tbody td {
+      padding: 0.8rem 0.9rem;
+      color: #2b4b64;
+      border-bottom: 1px solid #dce8f2;
+      vertical-align: middle;
+    }
+
+    .req-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .req-table tbody tr:hover {
+      background: #e8f1f9;
+    }
+
+    .req-table tbody td:first-child {
+      font-weight: 600;
+      color: #12344f;
+      white-space: nowrap;
+    }
+
+    .req-table tbody td:nth-child(2) {
+      color: #4a6579;
+      font-size: 0.88rem;
+    }
+
+    .req-table tbody td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: #0f2c41;
+      white-space: nowrap;
+    }
+
+    .req-table tbody td:last-child .amt {
+      background: #ffffff;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      display: inline-block;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+      border: 1px solid #d4e3ef;
+    }
+
+    /* TWO-COL TABLE */
+    .req-table.two-col {
+      width: 100%;
+      table-layout: auto;
+    }
+
+    .req-table.two-col thead th:first-child {
+      text-align: left;
+      width: 50%;
+    }
+
+    .req-table.two-col thead th:last-child {
+      text-align: right;
+      width: 50%;
+    }
+
+    .req-table.two-col tbody td:first-child {
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .req-table.two-col tbody td:last-child {
+      text-align: right;
+      font-weight: 400;
+      color: #4a6579;
+      font-size: 0.88rem;
+      white-space: normal;
+    }
+
+    /* Boarding-only rows */
+    .boarding-only {
+      display: none;
+    }
+
+    body.show-boarding .boarding-only {
+      display: table-row;
+    }
+
+    /* Gender-specific rows */
+    .boys-only,
+    .girls-only {
+      display: none;
+    }
+
+    body.show-boys .boys-only {
+      display: table-row;
+    }
+
+    body.show-girls .girls-only {
+      display: table-row;
+    }
+
+    .enrolment-note {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: #778b9b;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      justify-content: flex-end;
+    }
+
+    .enrolment-note i {
+      color: #6089a5;
+    }
+
+    /* TERM REQUIREMENTS BUTTON */
+    .term-link-wrap {
+      margin-top: 1.6rem;
+      padding-top: 1.2rem;
+      border-top: 1px dashed #cbdbe8;
+      display: flex;
+      justify-content: center;
+    }
+
+    .term-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 2rem;
+      background: #2a6f97;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 18px -6px rgba(42, 111, 151, 0.6);
+      transition: all 0.2s ease;
+      border: 2px solid #2a6f97;
+    }
+
+    .term-link-btn i {
+      font-size: 0.9rem;
+    }
+
+    .term-link-btn:hover {
+      background: #1d4e6e;
+      border-color: #1d4e6e;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px -6px rgba(29, 78, 110, 0.65);
+    }
+
+    .term-link-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ----- CTA ----- */
+    .cta-admission {
+      text-align: center;
+      padding: 20px 0 60px;
+    }
+
+    .cta-admission h2 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .cta-admission p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 26px;
+      font-size: 1.05rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ----- FOOTER ----- */
+    .site-footer {
+      background: #0b1a2f;
+      color: #b0c4de;
+      padding: 48px 0 24px;
+      margin-top: 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr 3fr 1fr;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .logo {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand .logo .logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      max-width: 260px;
+      opacity: 0.8;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col a {
+      color: #b0c4de;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+      padding-left: 4px;
+    }
+
+    .footer-col i {
+      margin-right: 8px;
+      color: var(--accent);
+      width: 18px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      margin-left: 8px;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      color: #0b1a2f;
+      transform: translateY(-3px);
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .admission-hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .main-nav ul {
+        gap: 16px;
+        margin-top: 8px;
+      }
+      .admission-hero h1 {
+        font-size: 1.9rem;
+      }
+      .shared-card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 1.8rem;
+      }
+      .requirements-section {
+        padding: 28px 20px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .footer-brand p {
+        max-width: 100%;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+      .social-links a {
+        margin: 0 4px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .main-wrap {
+        padding: 1rem 0.5rem;
+      }
+      .shared-card {
+        padding: 1.5rem 1rem;
+        border-radius: 1.8rem;
+      }
+      .card-header h1 {
+        font-size: 1.5rem;
+      }
+      .toggle-row {
+        gap: 0.6rem;
+      }
+      .toggle-btn {
+        padding: 0.45rem 1rem;
+        font-size: 0.72rem;
+      }
+      .tab-btn {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+      }
+      .tab-btn i {
+        display: none;
+      }
+      .fee-card {
+        padding: 1.2rem 1rem;
+      }
+      .fee-card .class-title {
+        font-size: 1.25rem;
+      }
+      .fee-row .label {
+        font-size: 0.9rem;
+      }
+      .fee-row .amount {
+        font-size: 0.85rem;
+        padding: 0.3rem 0.8rem;
+      }
+      .enrolment-card {
+        padding: 1.2rem 0.8rem 1rem;
+      }
+      .enrolment-card .enrolment-title {
+        font-size: 1.05rem;
+      }
+      .table-subtitle {
+        font-size: 0.9rem;
+      }
+      .req-table thead th {
+        padding: 0.55rem 0.4rem;
+        font-size: 0.68rem;
+      }
+      .req-table tbody td {
+        padding: 0.6rem 0.4rem;
+        font-size: 0.78rem;
+      }
+      .req-table tbody td:first-child {
+        white-space: normal;
+      }
+      .req-table tbody td:last-child .amt {
+        padding: 0.2rem 0.5rem;
+        font-size: 0.75rem;
+      }
+      .term-link-btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cta-buttons .btn {
+        width: 100%;
+      }
+      .admission-hero h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="show-boys">
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="gfs_badge_a.png" alt="badge" class="logo-img">
+        <div>
+          <span>GOOD FOUNDATION SCHOOLS</span>
+          <small>Kijjabwemi Campus</small>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="schedule.html">School Schedule</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="circular.html">Circular</a></li>
+          <li><a href="admission.html" class="active">Admissions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== PAGE HERO ========== -->
+  <section class="admission-hero">
+    <div class="container">
+      <h1><i class="fas fa-pencil"></i> Admissions</h1>
+      <p>Join the Good Foundation family — where every child is known, valued, and inspired to excel.</p>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CARD (tabbed / toggles) ========== -->
+  <div class="main-wrap">
+    <div class="shared-card">
+      <!-- CARD HEADER -->
+      <div class="card-header">
+        <h1>
+          <i class="fas fa-file-invoice"></i>
+          Admission Requirements
+        </h1>
+        <div class="sub">Baby · Middle · Top · P1 – P7</div>
+      </div>
+
+      <!-- TOGGLE ROW: Day/Boarding + Boy/Girl -->
+      <div class="toggle-row">
+        <div class="toggle-group" role="group" aria-label="Student type">
+          <button class="toggle-btn active" data-type="day" role="button">
+            <i class="fas fa-sun"></i> Day
+          </button>
+          <button class="toggle-btn" data-type="boarding" role="button">
+            <i class="fas fa-moon"></i> Boarding
+          </button>
+        </div>
+
+        <div class="toggle-group gender-toggle" role="group" aria-label="Gender">
+          <button class="toggle-btn active" data-gender="boy" role="button">
+            <i class="fas fa-person"></i> Boy
+          </button>
+          <button class="toggle-btn" data-gender="girl" role="button">
+            <i class="fas fa-person-dress"></i> Girl
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB BUTTONS -->
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="baby" role="tab"><i class="fas fa-baby"></i> Baby</button>
+        <button class="tab-btn" data-tab="middle" role="tab"><i class="fas fa-child"></i> Middle</button>
+        <button class="tab-btn" data-tab="top" role="tab"><i class="fas fa-child"></i> Top</button>
+        <button class="tab-btn" data-tab="p1" role="tab"><i class="fas fa-book-open"></i> P1</button>
+        <button class="tab-btn" data-tab="p2" role="tab"><i class="fas fa-book-open"></i> P2</button>
+        <button class="tab-btn" data-tab="p3" role="tab"><i class="fas fa-book-open"></i> P3</button>
+        <button class="tab-btn" data-tab="p4" role="tab"><i class="fas fa-book-open"></i> P4</button>
+        <button class="tab-btn" data-tab="p5" role="tab"><i class="fas fa-book-open"></i> P5</button>
+        <button class="tab-btn" data-tab="p6" role="tab"><i class="fas fa-book-open"></i> P6</button>
+        <button class="tab-btn" data-tab="p7" role="tab"><i class="fas fa-book-open"></i> P7</button>
+      </div>
+
+      <!-- TAB PANELS -->
+      <div class="tab-panels">
+        <!-- BABY -->
+        <div class="tab-panel active" id="tab-baby" role="tabpanel">
+          <div class="fee-card">
+            <div class="class-title"><i class="fas fa-baby"></i> Baby Class</div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-user-plus"></i> Admission Fee</span>
+              <span class="amount">UGX. 50,000/=</span>
+            </div>
+            <div class="fee-note"><i class="fas fa-info-circle"></i> One-time payment</div>
+          </div>
+        </div>
+
+        <!-- MIDDLE -->
+        <div class="tab-panel" id="tab-middle" role="tabpanel">
+          <div class="fee-card">
+            <div class="class-title"><i class="fas fa-child"></i> Middle Class</div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-comments"></i> Interview Fee</span>
+              <span class="amount">UGX. 12,000/=</span>
+            </div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-user-plus"></i> Admission Fee</span>
+              <span class="amount">UGX. 50,000/=</span>
+            </div>
+            <div class="fee-note"><i class="fas fa-info-circle"></i> One-time payment</div>
+          </div>
+        </div>
+
+        <!-- TOP -->
+        <div class="tab-panel" id="tab-top" role="tabpanel">
+          <div class="fee-card">
+            <div class="class-title"><i class="fas fa-child"></i> Top Class</div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-comments"></i> Interview Fee</span>
+              <span class="amount">UGX. 12,000/=</span>
+            </div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-user-plus"></i> Admission Fee</span>
+              <span class="amount">UGX. 50,000/=</span>
+            </div>
+            <div class="fee-note"><i class="fas fa-info-circle"></i> One-time payment</div>
+          </div>
+        </div>
+
+        <!-- P1 -->
+        <div class="tab-panel" id="tab-p1" role="tabpanel">
+          <div class="fee-card">
+            <div class="class-title"><i class="fas fa-book-open"></i> P1</div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-comments"></i> Interview Fee</span>
+              <span class="amount">UGX. 12,000/=</span>
+            </div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-user-plus"></i> Admission Fee</span>
+              <span class="amount">UGX. 50,000/=</span>
+            </div>
+            <div class="fee-note"><i class="fas fa-info-circle"></i> One-time payment</div>
+          </div>
+        </div>
+
+        <!-- P2 -->
+        <div class="tab-panel" id="tab-p2" role="tabpanel">
+          <div class="fee-card">
+            <div class="class-title"><i class="fas fa-book-open"></i> P2</div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-comments"></i> Interview Fee</span>
+              <span class="amount">UGX. 12,000/=</span>
+            </div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-user-plus"></i> Admission Fee</span>
+              <span class="amount">UGX. 50,000/=</span>
+            </div>
+            <div class="fee-note"><i class="fas fa-info-circle"></i> One-time payment</div>
+          </div>
+        </div>
+
+        <!-- P3 -->
+        <div class="tab-panel" id="tab-p3" role="tabpanel">
+          <div class="fee-card">
+            <div class="class-title"><i class="fas fa-book-open"></i> P3</div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-comments"></i> Interview Fee</span>
+              <span class="amount">UGX. 12,000/=</span>
+            </div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-user-plus"></i> Admission Fee</span>
+              <span class="amount">UGX. 50,000/=</span>
+            </div>
+            <div class="fee-note"><i class="fas fa-info-circle"></i> One-time payment</div>
+          </div>
+        </div>
+
+        <!-- P4 -->
+        <div class="tab-panel" id="tab-p4" role="tabpanel">
+          <div class="fee-card">
+            <div class="class-title"><i class="fas fa-book-open"></i> P4</div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-comments"></i> Interview Fee</span>
+              <span class="amount">UGX. 12,000/=</span>
+            </div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-user-plus"></i> Admission Fee</span>
+              <span class="amount">UGX. 50,000/=</span>
+            </div>
+            <div class="fee-note"><i class="fas fa-info-circle"></i> One-time payment</div>
+          </div>
+        </div>
+
+        <!-- P5 -->
+        <div class="tab-panel" id="tab-p5" role="tabpanel">
+          <div class="fee-card">
+            <div class="class-title"><i class="fas fa-book-open"></i> P5</div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-comments"></i> Interview Fee</span>
+              <span class="amount">UGX. 12,000/=</span>
+            </div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-user-plus"></i> Admission Fee</span>
+              <span class="amount">UGX. 50,000/=</span>
+            </div>
+            <div class="fee-note"><i class="fas fa-info-circle"></i> One-time payment</div>
+          </div>
+        </div>
+
+        <!-- P6 -->
+        <div class="tab-panel" id="tab-p6" role="tabpanel">
+          <div class="fee-card">
+            <div class="class-title"><i class="fas fa-book-open"></i> P6</div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-comments"></i> Interview Fee</span>
+              <span class="amount">UGX. 12,000/=</span>
+            </div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-user-plus"></i> Admission Fee</span>
+              <span class="amount">UGX. 50,000/=</span>
+            </div>
+            <div class="fee-note"><i class="fas fa-info-circle"></i> One-time payment</div>
+          </div>
+        </div>
+
+        <!-- P7 -->
+        <div class="tab-panel" id="tab-p7" role="tabpanel">
+          <div class="fee-card">
+            <div class="class-title"><i class="fas fa-book-open"></i> P7</div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-comments"></i> Interview Fee</span>
+              <span class="amount">UGX. 12,000/=</span>
+            </div>
+            <div class="fee-row">
+              <span class="label"><i class="fas fa-user-plus"></i> Admission Fee</span>
+              <span class="amount">UGX. 50,000/=</span>
+            </div>
+            <div class="fee-note"><i class="fas fa-info-circle"></i> One-time payment</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ENROLMENT REQUIREMENTS CARD ===== -->
+      <div class="enrolment-card">
+        <div class="enrolment-title">
+          <i class="fas fa-list-check"></i>
+          Enrolment Requirements
+        </div>
+
+        <!-- TABLE 1: Item, Description, Amount -->
+        <table class="req-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Description</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- BOYS: Shirt + Shorts -->
+            <tr class="boys-only">
+              <td>School Shirt</td>
+              <td>Mon – Fri</td>
+              <td><span class="amt">UGX. 25,000/=</span></td>
+            </tr>
+            <tr class="boys-only">
+              <td>Shorts</td>
+              <td>Mon – Fri</td>
+              <td><span class="amt">UGX. 30,000/=</span></td>
+            </tr>
+
+            <!-- GIRLS: Dress -->
+            <tr class="girls-only">
+              <td>School Dress</td>
+              <td>Mon – Fri</td>
+              <td><span class="amt">UGX. 56,000/=</span></td>
+            </tr>
+
+            <tr class="boarding-only">
+              <td>Casual Wear</td>
+              <td>For evening prep</td>
+              <td><span class="amt">UGX. 80,000/=</span></td>
+            </tr>
+            <tr>
+              <td>School Shoes</td>
+              <td>Black leather, Mon – Fri</td>
+              <td><span class="amt">UGX. 35,000/=</span></td>
+            </tr>
+            <tr>
+              <td>Sports Kit</td>
+              <td>Games &amp; physical education</td>
+              <td><span class="amt">UGX. 25,000/=</span></td>
+            </tr>
+            <tr>
+              <td>School Bag</td>
+              <td>Standard branded backpack</td>
+              <td><span class="amt">UGX. 30,000/=</span></td>
+            </tr>
+            <tr>
+              <td>Exercise Books</td>
+              <td>Full set per term</td>
+              <td><span class="amt">UGX. 18,000/=</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- TABLE 2: Personal Required Items -->
+        <div class="table-subtitle">
+          <i class="fas fa-shirt"></i>
+          Personal Required Items
+        </div>
+
+        <table class="req-table two-col">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Black Shoes</td>
+              <td>For attending Monday to Friday classes</td>
+            </tr>
+            <tr>
+              <td>White Socks</td>
+              <td>Worn with black shoes on school days</td>
+            </tr>
+            <tr>
+              <td>School Tie</td>
+              <td>Official school colours, Mon – Fri</td>
+            </tr>
+            <tr>
+              <td>Sweater</td>
+              <td>Navy blue, for cold mornings</td>
+            </tr>
+            <tr>
+              <td>Water Bottle</td>
+              <td>Reusable, labelled with pupil's name</td>
+            </tr>
+            <tr>
+              <td>Lunch Box</td>
+              <td>Insulated, for daily packed lunch</td>
+            </tr>
+            <tr class="boarding-only">
+              <td>Suite case</td>
+              <td>Metallic with a padlock</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="enrolment-note">
+          <i class="fas fa-info-circle"></i> Requirements are payable once at enrolment
+        </div>
+
+        <!-- TERM REQUIREMENTS BUTTON -->
+        <div class="term-link-wrap">
+          <a class="term-link-btn" href="circular.html">
+            <i class="fas fa-calendar-check"></i>
+            School fees &amp; Term Requirements
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CTA ========== -->
+  <section class="cta-admission">
+    <div class="container">
+      <h2>Ready to apply?</h2>
+      <p>Applications for the 2027 school year are now open. Secure your child's place today.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-primary"><i class="fas fa-pencil-alt" style="margin-right: 8px;"></i>Apply Online</a>
+        <a href="contact.html" class="btn btn-outline-dark"><i class="fas fa-phone-alt" style="margin-right: 8px;"></i>Contact Admissions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <img src="gfs_badge_a.png" alt="Badge" class="logo-img">
+            <div>
+              <span style="color: white;">Good Foundation Schools</span>
+              <small style="color: #b0c4de;"><i>@Kijjabwemi Campus</i></small>
+            </div>
+          </div>
+          <p>Masaka-Mbarara Road, Kijjabwemi<br>Masaka<br>For: Academic excellence, discpline and Religious</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="circular.html"><i class="fas fa-chevron-right"></i> Circular</a></li>
+            <li><a href="admission.html"><i class="fas fa-chevron-right"></i> Admissions</a></li>
+            <li><a href="academics.html"><i class="fas fa-chevron-right"></i> Academics</a></li>
+            <li><a href="schedule.html"><i class="fas fa-chevron-right"></i> School Schedule</a></li>
+            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i>Masaka-Mbarara Road</li>
+            <li><i class="fas fa-phone"></i> +256 703 66 0019</li>
+            <li><i class="fas fa-phone"></i> +256 789 38 3491</li>
+            <li><i class="fas fa-envelope"></i><i>goodfoundationschools.kij@gmail.com</i></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-links" style="display: flex; gap: 10px;">
+            <a href="https://wa.me/256703660019" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2027 Good Foundation Schools. All rights reserved.</p>
+        <p><a href="#" style="color: #b0c4de;">Developed by:</a> &nbsp;|&nbsp; <a href="#" style="color: #b0c4de;">Terms of Use</a><br><a href="#">Zed Software and Networks Ltd.</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT: TAB SWITCHING + DAY/BOARDING + BOY/GIRL TOGGLES -->
+  <script>
+    (function () {
+      /* ---- TAB SWITCHING ---- */
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach(button => {
+        button.addEventListener('click', function () {
+          const targetTab = this.getAttribute('data-tab');
+
+          tabButtons.forEach(btn => btn.classList.remove('active'));
+          tabPanels.forEach(panel => panel.classList.remove('active'));
+
+          this.classList.add('active');
+          const targetPanel = document.getElementById('tab-' + targetTab);
+          if (targetPanel) {
+            targetPanel.classList.add('active');
+          }
+        });
+      });
+
+      /* ---- DAY / BOARDING TOGGLE ---- */
+      const typeButtons = document.querySelectorAll('.toggle-group:not(.gender-toggle) .toggle-btn');
+
+      typeButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const type = this.getAttribute('data-type');
+
+          typeButtons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+
+          if (type === 'boarding') {
+            document.body.classList.add('show-boarding');
+          } else {
+            document.body.classList.remove('show-boarding');
+          }
+        });
+      });
+
+      /* ---- BOY / GIRL TOGGLE ---- */
+      const genderButtons = document.querySelectorAll('.gender-toggle .toggle-btn');
+
+      genderButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const gender = this.getAttribute('data-gender');
+
+          genderButtons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+
+          if (gender === 'girl') {
+            document.body.classList.remove('show-boys');
+            document.body.classList.add('show-girls');
+          } else {
+            document.body.classList.remove('show-girls');
+            document.body.classList.add('show-boys');
+          }
+        });
+      });
+
+      /* ---- DEFAULTS: Day + Boy ---- */
+      document.body.classList.remove('show-boarding');
+      document.body.classList.remove('show-girls');
+      document.body.classList.add('show-boys');
+    })();
+  </script>
+</body>
+
+</html>
